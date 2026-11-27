@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local environment files (keep only the documented template)
+.env
+.env.*
+!.env.example
+
+# Vercel local metadata
+.vercel/
+
+# Test and coverage output
+playwright-report/
+test-results/
+coverage/
+
+# Local tooling / OS files
+.DS_Store
+Thumbs.db
