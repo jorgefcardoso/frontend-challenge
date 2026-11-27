@@ -52,7 +52,10 @@ export function NftDetailPage() {
 
 
 
-  if (nftQuery.isLoading) return <main id="main-content" tabIndex={-1} className="kurio-page">
+  // Keep known NFT routes on their seeded content while the API request resolves.
+  // This avoids replacing a short loading skeleton with the full product layout,
+  // which caused a large layout shift on first mobile navigation.
+  if (!nft && nftQuery.isLoading) return <main id="main-content" tabIndex={-1} className="kurio-page">
     <div className="page-shell">
       <Skeleton className="mb-6 h-8 w-40" />
       <div className="grid gap-8 md:grid-cols-2">
@@ -77,7 +80,7 @@ export function NftDetailPage() {
     setAdded(true);
   };
 
-  return <main id="main-content" tabIndex={-1} className="kurio-page detail-page"><div className="page-shell"><DetailHeader cartCount={cartState.count} onOpenLogin={() => setLoginOpen(true)}/>
+  return <main id="main-content" tabIndex={-1} className="kurio-page detail-page"><link rel="preload" as="image" href={nft.image} fetchPriority="high" /><div className="page-shell"><DetailHeader cartCount={cartState.count} onOpenLogin={() => setLoginOpen(true)}/>
     <div className="detail-breadcrumb"><Link to="/">Início</Link><span>/</span><Link to="/" hash="market">Mercado</Link><span>/</span><strong>{nft.name}</strong></div>
     <section className="detail-product">
       <div className="detail-gallery"><div className="detail-thumbnails">{images.map((image, index) => <button key={`${nft.slug}-thumb-${index}`} className={activeImage === index ? "active" : ""} onClick={() => setActiveImage(index)} aria-label={`Ver imagem ${index + 1}`}><img src={image} alt={`${nft.name} miniatura ${index + 1}`} loading="lazy" decoding="async" style={{ objectPosition: ["center", "48% 35%", "center 55%", "52% 45%"][index] }}/></button>)}</div><div className="detail-main-art"><img src={images[activeImage]} alt={nft.name} fetchPriority="high" loading="eager" decoding="async" style={{ objectPosition: ["center", "48% 35%", "center 55%", "52% 45%"][activeImage] }}/><button className="zoom-trigger" onClick={() => setZoomOpen(true)} aria-label="Ampliar imagem"><ZoomIn size={19}/></button></div></div>
