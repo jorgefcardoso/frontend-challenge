@@ -1,8 +1,15 @@
+import { useEffect } from "react";
 import { RouterProvider } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 import { router } from "./router";
 
 export function App() {
+  useEffect(() => {
+    // Tests can wait for this marker before using the UI or calling mocked APIs.
+    document.documentElement.dataset.kurioReady = "true";
+    return () => { delete document.documentElement.dataset.kurioReady; };
+  }, []);
+
   const handleSkipClick = (event: MouseEvent<HTMLAnchorElement>) => {
     // Capture the click before the router can interpret the fragment as navigation.
     event.preventDefault();

@@ -71,7 +71,7 @@ export function CartPage() {
     {cartState.isError && <p className="coupon-feedback" role="alert">Não foi possível sincronizar o carrinho. Tente novamente.</p>}
     <section className="cart-main-layout" aria-label="Carrinho de compras">
       <div className="cart-table-wrap">
-        <div className="cart-table-head"><span>NFTs</span><span>Preço</span><span>Edições</span><span>Total</span><span aria-label="Ações"/></div>
+        <div className="cart-table-head"><span>NFTs</span><span>Preço</span><span>Edições</span><span>Total</span><span aria-hidden="true"/></div>
         {rows.length ? <div className="cart-table-body">{rows.map(({ nft, quantity }) => <article className="cart-row" key={nft.slug}>
           <div className="cart-product"><img src={nft.image} alt={nft.name}/><div><strong>{nft.name}</strong><small>ID do token: {nft.slug === "emerald-ape-042" ? "#0042" : nft.slug === "violet-nomad-314" ? "#0009" : nft.slug === "ivory-baron-088" ? "#0552" : `#${String(nft.id).padStart(4,"0")}`}</small></div></div>
           <strong className="cart-unit-price">{money(nft.price)} ETH</strong>
@@ -108,7 +108,7 @@ export function CartPage() {
     </section>
     <section className="cart-recommendations">
       <div className="cart-recommendation-heading"><h2>Colecionadores também viram</h2><div><button aria-label="Recomendações anteriores" onClick={() => setRecommendationIndex(index => (index + 2) % 3)}><ChevronLeft size={15}/></button><button aria-label="Próximas recomendações" onClick={() => setRecommendationIndex(index => (index + 1) % 3)}><ChevronRight size={15}/></button></div></div>
-      <div className="cart-recommendation-grid">{rotatedRelated.map(nft => <Link className="cart-recommendation-card" key={nft.slug} to="/nft/$slug" params={{slug:nft.slug}}><img src={nft.image} alt={nft.name}/><strong>{nft.name}</strong><b>{money(nft.price)} ETH</b></Link>)}</div>
+      <div className="cart-recommendation-grid">{rotatedRelated.map(nft => <Link className="cart-recommendation-card" key={nft.slug} to="/nft/$slug" params={{slug:nft.slug}}><img src={nft.image} alt={nft.name} loading={rotatedRelated.indexOf(nft) === 0 ? "eager" : "lazy"} fetchPriority={rotatedRelated.indexOf(nft) === 0 ? "high" : "auto"} decoding="async"/><strong>{nft.name}</strong><b>{money(nft.price)} ETH</b></Link>)}</div>
       <div className="cart-recommendation-dots" aria-label={`Grupo ${recommendationIndex + 1} de recomendações`}>{[0,1,2].map(index => <button key={index} className={recommendationIndex === index ? "active" : ""} onClick={() => setRecommendationIndex(index)} aria-label={`Selecionar grupo ${index + 1}`}/>)}</div>
     </section>
     <Footer onOpenLogin={() => setLoginOpen(true)}/>

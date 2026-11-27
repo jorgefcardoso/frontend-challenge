@@ -11,8 +11,6 @@ async function enableMocks() {
 }
 
 enableMocks().then(() => {
-  // Expose a deterministic readiness signal for E2E requests that run immediately after navigation.
-  document.documentElement.dataset.kurioReady = "true";
   ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
       <AppProviders>

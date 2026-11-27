@@ -19,9 +19,9 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const heroSlides = [
-  { image: "/images/ape-emerald.png", eyebrow: "Bem-vindo à Kurio", title: <>SEJA DONO DO FUTURO<br />DA ARTE DIGITAL</>, description: "Descubra NFTs selecionados de criadores emergentes e consagrados. Colecione arte digital rara, apoie artistas e tenha uma parte da cultura da internet." },
-  { image: "/images/ape-sage-card.png", eyebrow: "Coleções extraordinárias", title: <>ENCONTRE SUA PRÓXIMA<br />PEÇA FAVORITA</>, description: "Explore coleções exclusivas, descubra novos artistas e encontre NFTs que contam histórias únicas." },
-  { image: "/images/ape-dark-card.png", eyebrow: "Arte digital selecionada", title: <>COLECIONE O QUE É<br />ÚNICO E RARO</>, description: "Entre em um universo de criatividade, autenticidade e colecionáveis digitais selecionados." },
+  { image: "/images/ape-emerald.webp", eyebrow: "Bem-vindo à Kurio", title: <>SEJA DONO DO FUTURO<br />DA ARTE DIGITAL</>, description: "Descubra NFTs selecionados de criadores emergentes e consagrados. Colecione arte digital rara, apoie artistas e tenha uma parte da cultura da internet." },
+  { image: "/images/ape-sage-card.webp", eyebrow: "Coleções extraordinárias", title: <>ENCONTRE SUA PRÓXIMA<br />PEÇA FAVORITA</>, description: "Explore coleções exclusivas, descubra novos artistas e encontre NFTs que contam histórias únicas." },
+  { image: "/images/ape-dark-card.webp", eyebrow: "Arte digital selecionada", title: <>COLECIONE O QUE É<br />ÚNICO E RARO</>, description: "Entre em um universo de criatividade, autenticidade e colecionáveis digitais selecionados." },
 ];
 
 const categories = ["Arte digital", "Fotografia", "Música", "Arte 3D", "Colecionáveis", "Generativa", "Jogos", "Assinaturas", "Utilidade"];
@@ -31,9 +31,14 @@ const MIN_ETH = 0.02;
 const MAX_ETH = 12.3;
 const EMPTY_NFTS: Nft[] = [];
 
-function Artwork({ kind, image, large = false }: { kind: string; image: string; large?: boolean }) {
+function Artwork({ kind, image, large = false, priority = false }: { kind: string; image: string; large?: boolean; priority?: boolean }) {
   return <div className={`artwork ${kind} ${large ? "artwork-large" : ""}`}>
-    <img src={image} alt="Arte NFT colecionável" />
+    <img
+      src={image}
+      alt="Arte NFT colecionável"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
+    />
   </div>;
 }
 
@@ -94,7 +99,7 @@ function Filters({
         <input type="checkbox" checked={networks.includes(name)} onChange={() => toggleNetwork(name)} /><span>{name}</span><small>({count})</small>
       </label>)}</div></section>
     </div>
-    <section className="featured-banner"><p className="eyebrow">NFT EM DESTAQUE</p><h3>OFERTA LIMITADA</h3><Artwork kind="ape-purple" image="/images/ape-sage-card.png" large /><div className="featured-price"><span>Sage Nomad</span><strong>0.99 ETH</strong></div></section>
+    <section className="featured-banner"><p className="eyebrow">NFT EM DESTAQUE</p><h3>OFERTA LIMITADA</h3><Artwork kind="ape-purple" image="/images/ape-sage-card.webp" large /><div className="featured-price"><span>Sage Nomad</span><strong>0.99 ETH</strong></div></section>
   </aside>;
 }
 
@@ -167,6 +172,9 @@ export function HomePage() {
   useEffect(() => { if (window.location.hash === "#cart") setCartOpen(true); }, []);
 
   useEffect(() => {
+    // A regressão visual usa um estado fixo para produzir capturas reproduzíveis.
+    // A navegação normal mantém o carrossel automático.
+    if (window.localStorage.getItem("kurio-visual-regression") === "1") return;
     const timer = window.setInterval(() => setHeroIndex(index => (index + 1) % heroSlides.length), 6000);
     return () => window.clearInterval(timer);
   }, []);
@@ -190,7 +198,7 @@ export function HomePage() {
       <section className="hero-section" aria-label="Destaques da Kurio">
         <div className="hero-copy"><p className="welcome">{heroSlide.eyebrow}</p><h1>{heroSlide.title}</h1><p className="hero-description">{heroSlide.description}</p><a href="#market" className="button hero-button">EXPLORAR</a>
           <div className="hero-dots" role="group" aria-label="Selecionar destaque">{heroSlides.map((slide, index) => <button key={slide.image} type="button" className={heroIndex === index ? "active" : ""} aria-label={`Mostrar destaque ${index + 1}`} aria-pressed={heroIndex === index} onClick={() => setHeroIndex(index)} />)}</div>
-        </div><div className="hero-art"><Artwork kind="ape-emerald" large image={heroSlide.image} /></div>
+        </div><div className="hero-art"><Artwork kind="ape-emerald" large priority image={heroSlide.image} /></div>
       </section>
       <section id="market" className="market-layout">
         <Filters selected={category} onSelect={value => updateSearch({ category: value === "Todas" ? "" : value })} networks={networks} onNetworksChange={toggleNetwork} priceDraft={priceDraft} onPriceDraftChange={setPriceDraft} onApplyPrice={() => updateSearch({ min: priceDraft[0].toFixed(2), max: priceDraft[1].toFixed(2) })} appliedPrice={appliedPrice}/>
@@ -210,14 +218,14 @@ export function HomePage() {
           {catalogQuery.data && catalogQuery.data.total > pageSize && <div className="pagination" aria-label="Paginação"><button aria-label="Página anterior" disabled={page <= 1} onClick={() => updateSearch({ page: page - 1 })}><ChevronLeft size={15}/></button>{Array.from({ length: Math.ceil(catalogQuery.data.total / pageSize) }, (_, index) => index + 1).map(number => <button key={number} className={page === number ? "active" : ""} aria-current={page === number ? "page" : undefined} onClick={() => updateSearch({ page: number })}>{number}</button>)}<button aria-label="Próxima página" disabled={page >= Math.ceil(catalogQuery.data.total / pageSize)} onClick={() => updateSearch({ page: page + 1 })}><ChevronRight size={15}/></button></div>}
         </div>
       </section>
-      <section id="collections" className="promo-row"><article><Artwork kind="ape-emerald" image="/images/ape-emerald-card.png"/><div><h3>Lançamentos genéticos<br/>de edição limitada</h3><p>Seleção de obras exclusivas e colecionáveis criadas por artistas em ascensão.</p><a className="button" href="#market">Explorar <ArrowUpRight size={13}/></a></div></article><article><Artwork kind="ape-dark" image="/images/ape-dark-card.png"/><div><h3>Arte digital selecionada<br/>e muito mais</h3><p>Coleções raras e NFTs únicos, cuidadosamente escolhidos para você.</p><a className="button" href="#market">Explorar <ArrowUpRight size={13}/></a></div></article></section>
+      <section id="collections" className="promo-row"><article><Artwork kind="ape-emerald" image="/images/ape-emerald-card.webp"/><div><h3>Lançamentos genéticos<br/>de edição limitada</h3><p>Seleção de obras exclusivas e colecionáveis criadas por artistas em ascensão.</p><a className="button" href="#market">Explorar <ArrowUpRight size={13}/></a></div></article><article><Artwork kind="ape-dark" image="/images/ape-dark-card.webp"/><div><h3>Arte digital selecionada<br/>e muito mais</h3><p>Coleções raras e NFTs únicos, cuidadosamente escolhidos para você.</p><a className="button" href="#market">Explorar <ArrowUpRight size={13}/></a></div></article></section>
       <section id="journal" className="journal">
         <div className="section-heading"><h2>Diário da Cunhagem</h2><p>Histórias, guias e insights para colecionadores sobre o universo da propriedade digital.</p></div>
         <div className="journal-grid">
-          <article><Artwork kind="ape-dark" image="/images/ape-dark-card.png"/><div className="journal-copy"><small>12 de setembro&nbsp; | &nbsp;Leitura de 6 min</small><h3>Como funciona a propriedade de NFTs</h3><p>Aprenda a colecionar, negociar e verificar ativos digitais.</p><a href="#market">Ler mais <ArrowRight size={12}/></a></div></article>
-          <article><Artwork kind="ape-emerald" image="/images/ape-emerald-card.png"/><div className="journal-copy"><small>13 de setembro&nbsp; | &nbsp;Leitura de 2 min</small><h3>10 artistas digitais para acompanhar</h3><p>Conheça criadores que moldam a cultura digital.</p><a href="#collections">Ler mais <ArrowRight size={12}/></a></div></article>
-          <article><Artwork kind="ape-purple" image="/images/ape-sage-card.png"/><div className="journal-copy"><small>15 de setembro&nbsp; | &nbsp;Leitura de 3 min</small><h3>Raridade, atributos e procedência</h3><p>Entenda raridade, procedência, direitos autorais e utilidade.</p><a href="#market">Ler mais <ArrowRight size={12}/></a></div></article>
-          <article><Artwork kind="ape-gold" image="/images/ape-gold.png"/><div className="journal-copy"><small>15 de setembro&nbsp; | &nbsp;Leitura de 2 min</small><h3>Como proteger sua carteira</h3><p>Proteja sua carteira, seus ativos e sua identidade.</p><a href="#market">Ler mais <ArrowRight size={12}/></a></div></article>
+          <article><Artwork kind="ape-dark" image="/images/ape-dark-card.webp"/><div className="journal-copy"><small>12 de setembro&nbsp; | &nbsp;Leitura de 6 min</small><h3>Como funciona a propriedade de NFTs</h3><p>Aprenda a colecionar, negociar e verificar ativos digitais.</p><a href="#market">Ler mais <ArrowRight size={12}/></a></div></article>
+          <article><Artwork kind="ape-emerald" image="/images/ape-emerald-card.webp"/><div className="journal-copy"><small>13 de setembro&nbsp; | &nbsp;Leitura de 2 min</small><h3>10 artistas digitais para acompanhar</h3><p>Conheça criadores que moldam a cultura digital.</p><a href="#collections">Ler mais <ArrowRight size={12}/></a></div></article>
+          <article><Artwork kind="ape-purple" image="/images/ape-sage-card.webp"/><div className="journal-copy"><small>15 de setembro&nbsp; | &nbsp;Leitura de 3 min</small><h3>Raridade, atributos e procedência</h3><p>Entenda raridade, procedência, direitos autorais e utilidade.</p><a href="#market">Ler mais <ArrowRight size={12}/></a></div></article>
+          <article><Artwork kind="ape-gold" image="/images/ape-gold.webp"/><div className="journal-copy"><small>15 de setembro&nbsp; | &nbsp;Leitura de 2 min</small><h3>Como proteger sua carteira</h3><p>Proteja sua carteira, seus ativos e sua identidade.</p><a href="#market">Ler mais <ArrowRight size={12}/></a></div></article>
         </div>
       </section>
       <Footer onOpenLogin={() => setLoginOpen(true)}/>

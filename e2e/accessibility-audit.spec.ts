@@ -62,6 +62,7 @@ for (const route of routes) {
 
 test("link para pular ao conteúdo funciona por teclado", async ({ page }) => {
   await page.goto("/");
+  await page.waitForFunction(() => document.documentElement.dataset.kurioReady === "true");
 
   const skipLink = page.getByRole("link", {
     name: "Pular para o conteúdo",

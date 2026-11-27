@@ -13,6 +13,7 @@ test("catálogo aplica busca e mantém o estado na URL", async ({ page }) => {
 
 test("filtro de coleção e faixa de preço consultam o endpoint paginado", async ({ page }) => {
   await page.goto("/");
+  await page.waitForFunction(() => document.documentElement.dataset.kurioReady === "true");
   const response = await page.evaluate(async () => {
     const result = await fetch("/api/nfts?category=Arte%20digital&minPrice=1.00&maxPrice=1.50&page=1&pageSize=9&sort=price-low");
     return { status: result.status, body: await result.json() };

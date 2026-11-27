@@ -28,6 +28,12 @@ async function signInDemo(page: Page) {
   await expect(page.getByRole("link", { name: "Colecionador Kurio" })).toBeVisible();
 }
 
+async function enableVisualRegressionMode(page: Page) {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("kurio-visual-regression", "1");
+  });
+}
+
 async function prepareScreenshot(page: Page) {
   await expect(page.locator("main#main-content")).toBeVisible();
   await page.addStyleTag({
@@ -41,6 +47,12 @@ async function prepareScreenshot(page: Page) {
     `,
   });
   await page.evaluate(async () => {
+    // A captura é fullPage: carregue também as imagens que ficam fora da viewport.
+    // Sem isso, loading="lazy" pode deixar imagens ausentes no screenshot.
+    for (const image of Array.from(document.images)) {
+      image.loading = "eager";
+    }
+
     await document.fonts.ready;
     await Promise.all(
       Array.from(document.images, image => image.decode().catch(() => undefined)),
@@ -53,6 +65,7 @@ for (const viewport of viewports) {
     for (const route of publicRoutes) {
       test(`${route.name} corresponde à referência visual`, async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== "chromium", "As referências visuais são geradas uma vez no Chromium.");
+        await enableVisualRegressionMode(page);
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         await page.goto(route.path);
         await prepareScreenshot(page);
@@ -70,6 +83,7 @@ for (const viewport of viewports) {
     for (const route of privateRoutes) {
       test(`${route.name} corresponde à referência visual`, async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== "chromium", "As referências visuais são geradas uma vez no Chromium.");
+        await enableVisualRegressionMode(page);
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         await signInDemo(page);
         await page.goto(route.path);
