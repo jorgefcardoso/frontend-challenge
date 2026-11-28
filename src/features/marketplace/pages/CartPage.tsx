@@ -17,7 +17,7 @@ const money = (value: Decimal.Value, digits = 2) => new Decimal(value).toFixed(d
 
 function CartHeader({ count, onLogin }: { count: number; onLogin: () => void }) {
   return <header className="site-header cart-page-header">
-    <Link className="wordmark" to="/">KURIO</Link>
+    <Link className="wordmark" to="/"><img src="/favicon.svg" alt="Kurio" /></Link>
     <nav className="main-nav" aria-label="Navegação principal">
       <Link to="/">Início</Link><Link className="active" to="/" hash="market">Mercado</Link><Link to="/" hash="collections">Criadores</Link><Link to="/" hash="journal">Aprenda</Link>
     </nav>
