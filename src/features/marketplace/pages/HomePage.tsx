@@ -45,7 +45,7 @@ function Artwork({ kind, image, large = false, priority = false }: { kind: strin
 function Header({ cartCount, onOpenLogin }: { cartCount: number; onOpenLogin: () => void }) {
   const { user, logout } = useAuth();
   return <header className="site-header">
-    <a className="wordmark" href="#top" aria-label="KURIO início">KURIO</a>
+    <a className="wordmark" href="#top" aria-label="KURIO início"><img src="/favicon.svg" alt="Kurio" /></a>
     <nav className="main-nav" aria-label="Navegação principal">
       <a className="active" href="#top">Início</a><a href="#market">Mercado</a><a href="#collections">Criadores</a><a href="#journal">Aprenda</a>
     </nav>
