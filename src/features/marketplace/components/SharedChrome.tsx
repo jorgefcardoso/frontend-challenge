@@ -57,7 +57,7 @@ export function Footer({ onOpenLogin }: { onOpenLogin: () => void }) {
         <p>{submitted ? "Inscrição recebida! Em breve você receberá novidades da Kurio." : "Receba lançamentos selecionados, histórias de criadores e novidades do mercado."}</p>
       </form>
     </div>
-    <div className="footer-brand-band"><a className="wordmark" href="#top">KURIO</a><p>Feito para colecionadores,<br/>criadores e cultura</p><a href="mailto:contato@email.com">contato@email.com</a><a href="tel:+551140028922">+55 11 4002 8922</a></div>
+    <div className="footer-brand-band"><a className="wordmark" href="#top"><img src="/favicon.svg" alt="Kurio" /></a><p>Feito para colecionadores,<br/>criadores e cultura</p><a href="mailto:contato@email.com">contato@email.com</a><a href="tel:+551140028922">+55 11 4002 8922</a></div>
     <div className="footer-bottom">
       <div><h4>Meu perfil</h4><a href="#login" onClick={event => { event.preventDefault(); onOpenLogin(); }}>Meu perfil</a><a href="#login" onClick={event => { event.preventDefault(); onOpenLogin(); }}>Minha coleção</a><a href="#login" onClick={event => { event.preventDefault(); onOpenLogin(); }}>Atividade</a><a href="#login" onClick={event => { event.preventDefault(); onOpenLogin(); }}>Estúdio do criador</a><a href="#login" onClick={event => { event.preventDefault(); onOpenLogin(); }}>Lista de interesse</a></div>
       <div><h4>Central de ajuda</h4><a href="#journal">Central de ajuda</a><a href="#journal">Como comprar NFTs</a><a href="#journal">Carteira e segurança</a><a href="#journal">Política do mercado</a><a href="#journal">Denunciar item</a></div>
