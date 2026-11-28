@@ -16,7 +16,7 @@ export function OrdersPage() {
   const query = useQuery({ queryKey:["orders",user?.id ?? "guest"], queryFn:getOrders });
   const orders = query.data ?? [];
   return <main id="main-content" tabIndex={-1} className="kurio-page orders-page"><div className="page-shell">
-    <header className="orders-header"><Link className="wordmark" to="/"><img src="/favicon.svg" alt="Kurio" /></Link><Link to="/"><ArrowLeft size={15}/> Voltar ao mercado</Link></header>
+    <header className="orders-header"><Link className="wordmark" to="/">KURIO</Link><Link to="/"><ArrowLeft size={15}/> Voltar ao mercado</Link></header>
     <section className="orders-content">
       <div className="orders-title"><div><span className="eyebrow">SUA CONTA</span><h1>Histórico de pedidos</h1><p>Acompanhe suas compras e consulte os recibos.</p></div><span className="orders-count">{orders.length} {orders.length === 1 ? "pedido" : "pedidos"}</span></div>
       {query.isLoading ? <p role="status">Carregando pedidos...</p> : query.isError ? <p role="alert">Não foi possível carregar seus pedidos. Atualize a página para tentar novamente.</p> : orders.length ? <div className="orders-list">{orders.map(order => <article className="order-card" key={order.id}>
@@ -38,7 +38,7 @@ function ReceiptContent({orderId}:{orderId:string}) {
   const query = useQuery({queryKey:["orders",user?.id ?? "guest",orderId],queryFn:()=>getOrder(orderId),enabled:Boolean(orderId)});
   const order=query.data;
   return <main id="main-content" tabIndex={-1} className="kurio-page orders-page"><div className="page-shell">
-    <header className="orders-header"><Link className="wordmark" to="/"><img src="/favicon.svg" alt="Kurio" /></Link><Link to="/pedidos"><ArrowLeft size={15}/> Histórico de pedidos</Link></header>
+    <header className="orders-header"><Link className="wordmark" to="/">KURIO</Link><Link to="/pedidos"><ArrowLeft size={15}/> Histórico de pedidos</Link></header>
     <section className="receipt-content">
       {query.isLoading ? <p role="status">Carregando recibo...</p> : !order ? <div className="orders-empty"><ClipboardList size={32}/><h1>Pedido não encontrado</h1><p>Não encontramos esse pedido nesta conta.</p><Link className="button" to="/pedidos">Voltar aos pedidos</Link></div> : <>
         <div className="receipt-success"><ReceiptText size={28}/><span>RECIBO DA KURIO</span><h1>{order.paymentStatus === "paid" ? "Compra confirmada" : order.paymentStatus === "pending" ? "Pagamento em processamento" : "Pagamento não aprovado"}</h1><p>{order.paymentStatus === "paid" ? "Seu pedido foi registrado com sucesso." : order.paymentStatus === "pending" ? "Aguardando confirmação do pagamento. Você pode atualizar o status sem criar outro pedido." : order.failureReason}</p></div>
