@@ -1,8 +1,6 @@
-# Kurio — um marketplace de NFTs
+# Descrição
 
-A Kurio é uma vitrine de NFTs criada como projeto de frontend para o desafio da Jungle Gaming. A ideia é explorar a experiência de um marketplace: descobrir coleções, abrir os detalhes de uma peça, montar um carrinho e acompanhar uma compra demonstrativa.
-
-O projeto roda localmente e usa dados simulados. Você pode navegar, criar uma conta de demonstração, favoritar NFTs e testar o checkout, mas nenhuma compra é cobrada e nenhuma transação acontece em uma blockchain.
+Implementação do challenge KURIO NFT Marketplace, seguindo a proposta visual fornecida e cobrindo os principais fluxos de catálogo, autenticação, carrinho, checkout e atualização em tempo real, com versões desktop e mobile
 
 ## Para começar
 
@@ -89,8 +87,4 @@ A aplicação também oferece endpoints de mock para publicar atualizações de 
 
 ## Publicação
 
-O projeto inclui `vercel.json` para que a Vercel encaminhe as rotas da aplicação para o `index.html`. Assim, páginas como `/nft/emerald-ape-042` podem ser abertas diretamente ou atualizadas no navegador.
-
-Para publicar a demonstração, configure `VITE_ENABLE_MOCKS=true` nas variáveis de ambiente do projeto na Vercel. O deploy precisa ser feito em uma conta com acesso ao projeto.
-
-Não envie seu `.env` para o Git nem inclua esse arquivo em pacotes compartilhados. O `.env.example` contém apenas as opções que podem ser usadas como ponto de partida. Lembre também que variáveis com prefixo `VITE_` ficam visíveis no navegador — nunca coloque segredos nelas.
+O projeto esta publicado no seguinte link: https://frontend-challenge-silk-eight.vercel.app/
