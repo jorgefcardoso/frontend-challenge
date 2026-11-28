@@ -1,6 +1,6 @@
 # Descrição
 
-Implementação do challenge KURIO NFT Marketplace, seguindo a proposta visual fornecida e cobrindo os principais fluxos de catálogo, autenticação, carrinho, checkout e atualização em tempo real, com versões desktop e mobile
+Implementação do challenge KURIO NFT Marketplace, seguindo a proposta visual fornecida e cobrindo os principais fluxos de catálogo, autenticação, carrinho, checkout e atualização em tempo real, com versões desktop e mobile.
 
 ## Para começar
 
@@ -15,7 +15,18 @@ npm.cmd run dev
 
 O Vite vai mostrar o endereço local no terminal — normalmente `http://localhost:5173`.
 
-O MSW já vem habilitado para a experiência demonstrativa. Por isso, não é necessário configurar uma API externa para navegar pelo marketplace.
+O MSW já vem habilitado para a experiência demonstrativa. Não é necessário configurar uma API externa para navegar pelo marketplace.
+
+## Variáveis de ambiente
+
+As opções disponíveis estão documentadas em [`.env.example`](./.env.example):
+
+| Variável | Padrão | Finalidade |
+|---|---|---|
+| `VITE_ENABLE_MOCKS` | `true` | Habilita a API simulada pelo MSW. |
+| `VITE_SOCKET_URL` | Não definida | URL de um servidor Socket.IO real; só é usada com os mocks desabilitados. |
+
+Para a demonstração local, mantenha `VITE_ENABLE_MOCKS=true`. Não coloque segredos em variáveis `VITE_*`, pois elas ficam acessíveis no bundle do navegador.
 
 ## O que dá para fazer
 
@@ -49,6 +60,7 @@ npm.cmd run lint       # executa o ESLint
 npm.cmd run build      # gera a versão de produção em dist/
 npm.cmd run preview    # abre localmente o build gerado
 npm.cmd run test:e2e   # executa os testes Playwright
+npm.cmd run test:visual # executa a regressão visual
 ```
 
 Para abrir a interface interativa do Playwright:
@@ -57,11 +69,29 @@ Para abrir a interface interativa do Playwright:
 npm.cmd run test:e2e:ui
 ```
 
+Para atualizar os snapshots visuais, revise primeiro as diferenças e só então execute:
+
+```powershell
+npm.cmd run test:visual:update
+```
+
+As instruções completas estão em [docs/regressao-visual.md](./docs/regressao-visual.md).
+
+## Auditoria Lighthouse
+
+Com a aplicação publicada ou disponível em uma URL acessível, execute:
+
+```powershell
+node scripts/lighthouse.mjs https://frontend-challenge-silk-eight.vercel.app
+```
+
+O script executa três medições por página nos perfis mobile e desktop, salva relatórios HTML/JSON em `docs/lighthouse/` e atualiza `docs/lighthouse/RESUMO.md`. Requer Chrome instalado. As medições registradas e suas observações ficam nessa pasta.
+
 ## Como o projeto está organizado
 
 O código fica em `src/`. As telas e regras do marketplace estão em `src/features/marketplace`; autenticação e perfil ficam em `src/features/auth`; favoritos e recursos da conta ficam em `src/features/account`. Componentes compartilhados e a configuração das rotas ficam em suas respectivas pastas dentro de `src/`.
 
-Os testes de ponta a ponta estão em `e2e/`. A regressão visual compara as sete rotas principais em três tamanhos de tela; veja como criar e atualizar as referências em [docs/regressao-visual.md](./docs/regressao-visual.md). A arquitetura e as principais decisões técnicas estão explicadas em [ARCHITECTURE.md](./ARCHITECTURE.md).
+Os testes de ponta a ponta estão em `e2e/`. A regressão visual compara as sete rotas principais em três tamanhos de tela. A arquitetura, os contratos simulados e as principais decisões técnicas estão explicados em [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ## Sobre os dados simulados
 
@@ -87,4 +117,4 @@ A aplicação também oferece endpoints de mock para publicar atualizações de 
 
 ## Publicação
 
-O projeto esta publicado no seguinte link: https://frontend-challenge-silk-eight.vercel.app/
+A aplicação está publicada em: https://frontend-challenge-silk-eight.vercel.app/
